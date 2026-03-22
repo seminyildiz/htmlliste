@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Liste Öğrenme Platformu</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body>
+
+<!-- ===================== LOGIN EKRANI ===================== -->
+<div id="loginScreen">
+
+  <!-- ÖĞRENCİ GİRİŞ KARTI -->
+  <div class="login-card" id="studentCard">
+    <span class="login-emoji">📚</span>
+    <h1>HTML Liste Ustası</h1>
+    <p class="subtitle">1. Sınıf HTML Eğitim Platformu</p>
+
+    <!-- Yıldız bilgisi -->
+    <div class="star-info-box">
+      <div class="star-info-title">⭐ Kazanabileceğin Yıldızlar</div>
+      <div class="star-info-grid">
+        <div class="star-info-item diff-easy">🟢 Kolay (1-5. Görev)<br><strong>1 ⭐ her görev</strong></div>
+        <div class="star-info-item diff-medium">🟡 Orta (6-11. Görev)<br><strong>2 ⭐ her görev</strong></div>
+        <div class="star-info-item diff-hard">🟠 Zor (12-14. Görev)<br><strong>3 ⭐ her görev</strong></div>
+        <div class="star-info-item diff-expert">🔴 Final (15. Görev)<br><strong>5 ⭐ bonus</strong></div>
+      </div>
+      <div class="star-info-total">🏆 Toplam maksimum: <strong>30 ⭐</strong> &nbsp;|&nbsp; 💡 İpucu kullanmak: <strong>-1 ⭐</strong></div>
+    </div>
+
+    <input type="text" id="studentName" placeholder="Ad ve Soyadınızı giriniz..." autocomplete="off" maxlength="50">
+    <div class="name-error" id="nameError">⚠️ Lütfen adınızı giriniz!</div>
+    <button class="btn-start" onclick="startApp()">🚀 Öğrenmeye Başla!</button>
+
+    <div class="login-divider"></div>
+    <button class="btn-teacher-login" id="teacherLoginBtn">👨‍🏫 Öğretmen Girişi</button>
+    <div class="login-footer">👨‍🏫 Süleyman Emin Yıldız</div>
+  </div>
+
+</div>
+
+<!-- ===================== ANA UYGULAMA ===================== -->
+<div id="mainApp" class="hidden">
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-logo">📋 HTML Liste</div>
+    <div class="header-progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+      <span class="progress-text" id="progressText">0/15</span>
+    </div>
+    <div class="header-info">
+      <span class="header-student" id="headerStudentName">—</span>
+      <span class="header-stars">⭐ <span id="starCount">0</span></span>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="app-body">
+
+    <!-- SIDEBAR -->
+    <aside class="task-sidebar">
+      <h3>📋 Görevler</h3>
+      <ul id="taskSidebarList"></ul>
+      <div class="sidebar-signature">
+        <div style="font-size:11px;color:rgba(255,255,255,0.3)">👨‍🏫 Süleyman Emin Yıldız</div>
+      </div>
+    </aside>
+
+    <!-- ANA İÇERİK -->
+    <div id="mainContent">
+
+      <!-- SOL: GÖREV PANELİ -->
+      <div class="task-panel">
+        <div class="task-meta">
+          <span class="task-badge" id="taskNumber">Görev 1/15</span>
+          <span class="task-difficulty" id="taskDifficulty"></span>
+          <span class="task-stars-reward" id="taskStarsReward"></span>
+        </div>
+        <h2 id="taskTitle">Yükleniyor...</h2>
+        <p id="taskDescription">Lütfen bekleyin...</p>
+
+        <!-- Etiket Rehberi -->
+        <div class="tag-guide">
+          <h4>🎨 Etiket Rehberi</h4>
+          <div class="tag-item"><div class="tag-dot tag-blue"></div><span><strong>Mavi</strong> = Açılış etiketi &lt;ul&gt;</span></div>
+          <div class="tag-item"><div class="tag-dot tag-red"></div><span><strong>Kırmızı</strong> = Kapanış &lt;/ul&gt;</span></div>
+          <div class="tag-item"><div class="tag-dot tag-yellow"></div><span><strong>Sarı</strong> = Attribute type="a"</span></div>
+          <div class="tag-item"><div class="tag-dot tag-green"></div><span><strong>Yeşil</strong> = İçerik metni</span></div>
+        </div>
+
+        <button class="hint-btn" id="hintBtn" onclick="showHint()">💡 İpucunu Göster (-1 ⭐)</button>
+        <div class="hint-box" id="hintBox"></div>
+
+        <div class="feedback-box" id="feedbackBox"></div>
+
+      </div>
+
+      <!-- ORTA: KOD EDİTÖRÜ -->
+      <div class="editor-area">
+        <div class="editor-topbar">
+          <div class="dot dot-r"></div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+          <span class="editor-label">index.html — Kodunu buraya yaz 👇</span>
+        </div>
+        <textarea id="codeEditor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+        <div class="editor-footer">
+          <button class="btn-check" onclick="checkAnswer()">✅ Kontrol Et</button>
+        </div>
+      </div>
+
+      <!-- SAĞ: CANLI ÖNİZLEME -->
+      <div class="preview-panel">
+        <div class="preview-header">🖥️ Canlı Önizleme</div>
+        <iframe id="previewFrame" sandbox="allow-same-origin"></iframe>
+      </div>
+
+    </div><!-- end #mainContent -->
+
+    <!-- QUIZ BÖLÜMÜ -->
+    <div id="quizSection" class="hidden">
+      <div class="quiz-card">
+        <h2>🧪 HTML Liste Testi</h2>
+        <div class="quiz-num" id="quizQuestionNum">Soru 1/8</div>
+        <div id="quizQuestionText"></div>
+        <div id="quizOptions"></div>
+        <div id="quizFeedback"></div>
+        <button class="btn-next" id="quizNextBtn" onclick="nextQuestion()">Sonraki Soru ➡️</button>
+      </div>
+    </div>
+
+    <!-- QUIZ SONUÇ -->
+    <div id="quizResult" class="hidden">
+      <div class="result-card">
+        <span class="result-trophy">🏆</span>
+        <h2>Test Tamamlandı!</h2>
+        <div class="result-score" id="quizResultScore">—</div>
+        <div class="result-pct" id="quizResultPercent">—</div>
+        <div class="result-msg" id="quizResultMsg"></div>
+        <button class="btn-back-main" onclick="backToMain()">🏠 Ana Sayfaya Dön</button>
+      </div>
+    </div>
+
+  </div><!-- end .app-body -->
+
+</div><!-- end #mainApp -->
+
+<!-- ===================== TAMAMLAMA EKRANI ===================== -->
+<div id="completionScreen" class="hidden">
+  <div id="confettiContainer"></div>
+  <div class="completion-card">
+    <span class="completion-emoji">🎓</span>
+    <h1>BAŞARDINIZ!</h1>
+    <p class="sub">Tüm görevleri tamamladınız!</p>
+    <p class="personal">🎉 Tebrikler, <strong id="completionName">Öğrenci</strong>!</p>
+    <div class="completion-stars">⭐ <span id="completionStars">0</span> Yıldız Kazandınız!</div>
+    <p style="font-size:14px;color:#777;margin-bottom:20px;">HTML liste etiketleri konusunda gerçek bir uzman oldunuz! 🚀</p>
+    <button class="btn-start" onclick="startQuiz()" style="font-size:16px;padding:14px;">
+      🧪 Testi Çöz ve Başarını Kanıtla!
+    </button>
+    <div style="margin-top:20px;font-size:13px;color:#999;">👨‍🏫 Süleyman Emin Yıldız</div>
+  </div>
+</div>
+
+<!-- ===================== YILDIZ PATLAMASI ===================== -->
+<div id="starBurst" style="position:fixed;inset:0;z-index:999;pointer-events:none;display:none;"></div>
+
+<!-- ===================== ÖĞRETMEN AUTH MODAL ===================== -->
+<div class="auth-overlay hidden" id="teacherAuthOverlay">
+  <div class="auth-card">
+    <h3>🔐 Öğretmen Girişi</h3>
+    <p style="font-size:13px;color:#888;margin-bottom:14px;">Şifrenizi giriniz</p>
+    <input type="password" id="teacherPasswordInput" placeholder="••••••••">
+    <div class="auth-error" id="teacherAuthError"></div>
+    <button class="btn-auth-submit" id="teacherAuthSubmitBtn">Giriş Yap</button><br>
+    <button class="btn-auth-cancel" id="teacherAuthCancelBtn">İptal</button>
+  </div>
+</div>
+
+<!-- ===================== ÖĞRETMEN PANELİ ===================== -->
+<div class="teacher-overlay hidden" id="teacherOverlay">
+  <div class="teacher-panel" id="teacherPanel">
+    <button class="panel-close" id="teacherPanelClose">✕</button>
+    <h2>👨‍🏫 Öğretmen Paneli</h2>
+    <p style="font-size:13px;color:#888;margin-bottom:16px;">Öğrenci sıralaması ve ilerleme durumu</p>
+
+    <!-- Sıralama tablosu -->
+    <table class="student-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Ad Soyad</th>
+          <th>Tamamlama</th>
+          <th>Test Puanı</th>
+          <th>Yıldız ⭐</th>
+          <th>Tarih</th>
+          <th>Sil</th>
+        </tr>
+      </thead>
+      <tbody id="studentTableBody"></tbody>
+    </table>
+    <button class="btn-clear-all" id="clearAllBtn">🗑️ Tüm Verileri Temizle</button>
+    <div style="margin-top:16px;font-size:12px;color:#AAA;">👨‍🏫 Süleyman Emin Yıldız</div>
+  </div>
+</div>
+
+<!-- ===================== SCRIPTS — EN SONDA ===================== -->
+<script src="tasks.js"></script>
+<script src="quiz.js"></script>
+<script src="storage.js"></script>
+<script src="teacher.js"></script>
+<script src="app.js"></script>
+
+<script>
+// Tüm scriptler yüklendikten sonra butonları bağla
+document.addEventListener('DOMContentLoaded', function() {
+
+  // Öğretmen giriş butonu — login ekranı
+  var tlBtn = document.getElementById('teacherLoginBtn');
+  if (tlBtn) {
+    tlBtn.addEventListener('click', function() {
+      document.getElementById('teacherAuthOverlay').classList.remove('hidden');
+      setTimeout(function(){ document.getElementById('teacherPasswordInput').focus(); }, 100);
+    });
+  }
+
+  // Auth submit
+  document.getElementById('teacherAuthSubmitBtn').addEventListener('click', function() {
+    Teacher.submitPassword();
+  });
+
+  // Auth cancel
+  document.getElementById('teacherAuthCancelBtn').addEventListener('click', function() {
+    document.getElementById('teacherAuthOverlay').classList.add('hidden');
+    document.getElementById('teacherPasswordInput').value = '';
+    document.getElementById('teacherAuthError').style.display = 'none';
+  });
+
+  // Panel kapat
+  document.getElementById('teacherPanelClose').addEventListener('click', function() {
+    Teacher.logout();
+  });
+
+  // Overlay dışına tıklayınca kapat
+  document.getElementById('teacherOverlay').addEventListener('click', function(e) {
+    if (e.target === this) Teacher.logout();
+  });
+
+  // Tümünü temizle
+  document.getElementById('clearAllBtn').addEventListener('click', function() {
+    Teacher.clearAllConfirm();
+  });
+
+  // Şifre alanında Enter
+  document.getElementById('teacherPasswordInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') Teacher.submitPassword();
+    if (e.key === 'Escape') document.getElementById('teacherAuthCancelBtn').click();
+  });
+
+});
+</script>
+
+</body>
+</html>
